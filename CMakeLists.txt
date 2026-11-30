@@ -24,5 +24,10 @@ add_executable(komplikator
 
 # Linkowanie bibliotek LLVM (tutaj przykładowo Support i Core)
 # Możesz dodać więcej komponentów w find_package, jeśli ich potrzebujesz
-llvm_map_components_to_libnames(llvm_libs support core native)
-target_link_libraries(komplikator ${llvm_libs})
+if(LLVM_LINK_LLVM_DYLIB)
+    # np. Arch Linux: LLVM dostarczane jako jedna biblioteka współdzielona libLLVM.so
+    target_link_libraries(komplikator LLVM)
+else()
+    llvm_map_components_to_libnames(llvm_libs support core native)
+    target_link_libraries(komplikator ${llvm_libs})
+endif()

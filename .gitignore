@@ -43,3 +43,16 @@ build/komplikator
 build/*.*
 /build/*.*
 !/build/**/*.bin
+buidld*
+
+/build/
+
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+build.ninja
+.ninja_log
+.ninja_deps
+
+.cache/
+compile_commands.json

@@ -12,7 +12,6 @@ class Parser {
   bool expect(token::Type);
   bool consume(token::Type);
   void advance();
-  
 
   bool parseSimpleExpression() = delete;
   bool parseInclude() = delete;
@@ -20,7 +19,6 @@ class Parser {
   bool parseConstantDeclarations() = delete;
   bool parseTerm() = delete;
   bool parseExpression() = delete;
-  
-  std::unique_ptr<ModuleDeclaration> parse();
 
+  std::unique_ptr<ModuleDeclaration> parse();
 };
